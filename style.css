@@ -1,0 +1,119 @@
+:root {
+    --silver-accent: rgba(192, 192, 192, 0.6); /* Acento plateado */
+    --silver-glow: rgba(255, 255, 255, 0.4);
+    --bg-color: #f0f2f5; /* Fondo limpio tipo app */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: var(--bg-color);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden; /* Evita scroll innecesario */
+}
+
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    perspective: 1000px; /* Para dar profundidad 3D */
+}
+
+.card {
+    width: 100%;
+    max-width: 380px; /* Un poco más ancho, más presencia */
+    aspect-ratio: 4/5; /* Formato Instagram Portrait (4:5) */
+    background-size: cover;
+    background-position: center;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+    
+    /* El toque Silver/Pupi: Borde sutil y sombra elegante */
+    border: 1px solid var(--silver-accent);
+    box-shadow: 
+        0 20px 40px -10px rgba(0,0,0,0.3),
+        0 0 15px var(--silver-accent); /* Resplandor plateado sutil */
+        
+    overflow: hidden;
+}
+
+/* Animación de entrada de la tarjeta */
+.entrance-animation {
+    animation: slideUpFade 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    opacity: 0; /* Empieza invisible */
+    transform: translateY(50px) scale(0.95);
+}
+
+@keyframes slideUpFade {
+    0% {
+        opacity: 0;
+        transform: translateY(60px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Capa oscura superior para simular calidad de foto */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.1) 100%);
+    z-index: 1;
+}
+
+/* Contenedor del texto con efecto Glassmorphism (Vidrio esmerilado) */
+.glass-overlay {
+    position: relative;
+    z-index: 2;
+    width: 85%;
+    margin-bottom: 30px;
+    padding: 25px 20px;
+    background: rgba(255, 255, 255, 0.1); /* Transparencia */
+    backdrop-filter: blur(10px); /* Efecto borroso tipo iOS/Insta */
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+#message {
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.6;
+    margin: 0;
+    letter-spacing: 0.3px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Pequeño detalle decorativo plateado abajo del texto */
+.decoration-line {
+    width: 40px;
+    height: 3px;
+    background: rgba(192, 192, 192, 0.8); /* Silver */
+    margin: 15px auto 0 auto;
+    border-radius: 2px;
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+    .card {
+        border-radius: 25px;
+        max-width: 100%;
+    }
+    #message {
+        font-size: 1rem;
+    }
+}
